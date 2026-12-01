@@ -1,0 +1,11 @@
+<mvc:View
+  controllerName="com.project.chatagent.controller.App"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  displayBlock="true"
+>
+  <App id="app">
+    <f:FlexibleColumnLayout id="flexColumnLayout" backgroundDesign="Solid" />
+  </App>
+</mvc:View>

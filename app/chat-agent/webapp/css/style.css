@@ -1,0 +1,674 @@
+/* Transparent footer toolbar wrapper */
+.chatFooterToolbar {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  height: auto !important;
+  padding: 8px 12px 20px 12px !important;
+}
+
+/* The Outer Oval Pill Container */
+.chatInputContainer {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  background-color: var(--sapField_Background, #ffffff) !important;
+  border: 1px solid var(--sapField_BorderColor, #d9d9d9) !important;
+  border-radius: 22px !important;
+  padding: 10px 12px 8px 16px !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+
+.chatInputContainer .myBorderlessTextArea {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+}
+
+.chatInputContainer .myBorderlessTextArea .sapMInputBaseContentWrapper {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+}
+
+.chatInputContainer .myBorderlessTextArea .sapMInputBaseContentWrapper::before {
+  border: none !important;
+  display: none !important;
+}
+
+.chatInputContainer .myBorderlessTextArea textarea {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  resize: none !important;
+  line-height: 1.4rem;
+  box-sizing: border-box !important;
+}
+
+.chatInputContainer .myBorderlessTextArea textarea:focus {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Bottom action bar inside chat input container (Model dropdown right-aligned next to Send button) */
+.chatInputActionBar {
+  padding-top: 4px !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.chatModelSelectorWrap {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: fit-content !important;
+  flex: 0 0 auto !important;
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  padding: 1px 6px 1px 5px !important;
+  gap: 2px !important;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease !important;
+}
+
+.chatModelSelectorWrap:hover,
+.chatModelSelectorWrap:focus-within {
+  background-color: var(--sapList_Hover_Background, #f2f5f9) !important;
+  border-color: var(--sapList_BorderColor, #d5dde6) !important;
+}
+
+.chatModelSelectorIcon.sapUiIcon {
+  font-size: 0.72rem !important;
+  color: var(--sapContent_LabelColor, #556b82) !important;
+}
+
+.chatModelSelectorWrap:hover .chatModelSelectorIcon.sapUiIcon,
+.chatModelSelectorWrap:focus-within .chatModelSelectorIcon.sapUiIcon {
+  color: var(--sapBrandColor, #0070f2) !important;
+}
+
+.modernModelSelect.sapMSlt {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  flex: 0 0 auto !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  height: 1.35rem !important;
+  padding-right: 2px !important;
+}
+
+.modernModelSelect.sapMSlt:hover,
+.modernModelSelect.sapMSlt.sapMSltFocused {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.modernModelSelect .sapMSltLabel {
+  flex: 0 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  font-size: 0.68rem !important;
+  font-weight: 500 !important;
+  line-height: 1.35rem !important;
+  color: var(--sapContent_LabelColor, #556b82) !important;
+  padding-left: 2px !important;
+  padding-right: 4px !important;
+  margin-right: 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.modernModelSelect .sapMSltArrow {
+  display: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.modernModelSelect .sapMSltHoverOverlay {
+  display: none !important;
+}
+
+/* --- CHAT MESSAGE BUBBLE LAYOUT & STYLING --- */
+
+.chatBubbleRow {
+  display: flex !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.chatBubbleRowUser {
+  justify-content: flex-end !important;
+}
+
+.chatBubbleRowAssistant {
+  justify-content: flex-start !important;
+}
+
+/* Base Bubble Styles */
+.chatBubble {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  max-width: 85% !important;
+  border-radius: 18px !important;
+  padding: 10px 14px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  box-sizing: border-box !important;
+}
+
+.chatBubble .sapUiIcon {
+  flex-shrink: 0 !important;
+  margin-top: 3px !important;
+}
+
+/* User Bubble Color (Brand Blue / Primary) */
+.userBubble {
+  width: fit-content !important;
+  background-color: var(--sapBrandColor, #0070f2) !important;
+  color: var(--sapContent_ContrastTextColor, #ffffff) !important;
+}
+
+/* Assistant Bubble Color (Subtle Gray / Distinct Contrast) */
+.assistantBubble {
+  width: 85% !important;
+  max-width: 85% !important;
+  background-color: var(--sapList_Background, #f2f2f2) !important;
+  color: var(--sapTextColor, #32363a) !important;
+  border: 1px solid var(--sapList_BorderColor, #d9d9d9) !important;
+}
+
+.assistantBubble .chatErrorNotice {
+  color: var(--sapNegativeTextColor, #bb0000) !important;
+  font-weight: 500 !important;
+  margin: 0 !important;
+}
+
+/* Text Wrapping inside bubbles */
+.chatBubble .sapMText {
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+  color: inherit !important;
+}
+
+/* --- MODERN CHAT SIDEBAR LIST STYLING --- */
+
+.modernChatList.sapMList,
+.modernChatList .sapMListUl {
+  background: transparent !important;
+  border: none !important;
+  padding: 4px 0 !important;
+}
+
+/* Clear SAPUI5 default list item cell padding so the slim card sits cleanly */
+.modernChatList .sapMLIB {
+  background: transparent !important;
+  border: none !important;
+  padding: 3px 10px !important;
+  box-sizing: border-box !important;
+}
+
+/* Slim Modern Card with Left Indicator */
+.modernChatCard {
+  position: relative !important;
+  background-color: var(--sapList_Background, #ffffff) !important;
+  border: 1px solid var(--sapList_BorderColor, #e2e6ec) !important;
+  border-radius: 10px !important;
+  padding: 8px 10px 8px 0 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 48px !important;
+  overflow: hidden !important;
+  cursor: pointer !important;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.14s ease !important;
+}
+
+/* Slim Left Accent Bar */
+.chatCardIndicator {
+  width: 4px !important;
+  align-self: stretch !important;
+  min-height: 32px !important;
+  margin-right: 10px !important;
+  border-radius: 0 4px 4px 0 !important;
+  background-color: transparent !important;
+  flex-shrink: 0 !important;
+  transition:
+    background-color 0.16s ease,
+    width 0.16s ease !important;
+}
+
+/* Hover State */
+.modernChatCard:hover {
+  background-color: var(--sapList_Hover_Background, #f5f8fc) !important;
+  border-color: rgba(0, 112, 242, 0.35) !important;
+  box-shadow: 0 2px 6px rgba(0, 112, 242, 0.08) !important;
+}
+
+.modernChatCard:hover .chatCardIndicator {
+  background-color: rgba(0, 112, 242, 0.45) !important;
+}
+
+/* Active / Clicked Highlight State */
+.modernChatCard.modernChatCardSelected,
+.modernChatCard.modernChatCardSelected:hover {
+  background-color: var(--sapList_SelectionBackgroundColor, #eaf3ff) !important;
+  border-color: var(--sapBrandColor, #0070f2) !important;
+  box-shadow: 0 2px 8px rgba(0, 112, 242, 0.14) !important;
+}
+
+.modernChatCard.modernChatCardSelected .chatCardIndicator,
+.modernChatCard.modernChatCardSelected:hover .chatCardIndicator {
+  width: 4px !important;
+  background-color: var(--sapBrandColor, #0070f2) !important;
+}
+
+.modernChatCard.modernChatCardSelected .chatCardTitle .sapMTitle {
+  color: var(--sapBrandColor, #0070f2) !important;
+  font-weight: 700 !important;
+}
+
+/* Left text area setup */
+.chatCardInfoArea {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  margin-right: 8px !important;
+  gap: 2px !important;
+}
+
+.chatCardTitle.sapMTitle {
+  margin: 0 !important;
+  font-size: 0.85rem !important;
+  line-height: 1.25 !important;
+  font-weight: 600 !important;
+  color: var(--sapTextColor, #1d2d3e) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.chatCardSubtitle.sapMText,
+.chatCardSubtitle .sapMText {
+  font-size: 0.65rem !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  color: var(--sapContent_LabelColor, #6a6d70) !important;
+}
+
+/* Right action button setup */
+.chatCardActions {
+  flex-shrink: 0 !important;
+  opacity: 0.75 !important;
+  transition: opacity 0.15s ease !important;
+}
+
+.modernChatCard:hover .chatCardActions,
+.modernChatCard.modernChatCardSelected .chatCardActions {
+  opacity: 1 !important;
+}
+
+/* --- MARKDOWN & CODE BLOCK FORMATTING INSIDE ASSISTANT BUBBLE --- */
+
+.assistantBubble .markdownContent {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  width: 0 !important;
+  max-width: 100% !important;
+  contain: inline-size !important;
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+  line-height: 1.5 !important;
+  box-sizing: border-box !important;
+}
+
+.assistantBubble .markdownContent p {
+  margin: 0 0 8px 0 !important;
+}
+
+.assistantBubble .markdownContent p:last-child {
+  margin-bottom: 0 !important;
+}
+
+.assistantBubble .markdownContent ul,
+.assistantBubble .markdownContent ol {
+  margin: 4px 0 10px 0 !important;
+  padding-left: 20px !important;
+}
+
+.assistantBubble .markdownContent li {
+  margin-bottom: 4px !important;
+}
+
+.assistantBubble .markdownContent table {
+  display: block !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  border-collapse: collapse !important;
+  margin: 10px 0 !important;
+  font-size: 0.85rem !important;
+}
+
+.assistantBubble .markdownContent th,
+.assistantBubble .markdownContent td {
+  border: 1px solid var(--sapList_BorderColor, #d9d9d9) !important;
+  padding: 6px 10px !important;
+  text-align: left !important;
+}
+
+.assistantBubble .markdownContent th {
+  background-color: var(--sapList_HeaderBackground, #eef1f4) !important;
+  font-weight: 600 !important;
+}
+
+.assistantBubble .markdownContent pre {
+  background-color: var(--sapCode_Background, #f7f7f7) !important;
+  border: 1px solid var(--sapCode_BorderColor, #d9d9d9) !important;
+  border-radius: 8px !important;
+  padding: 12px 14px !important;
+  margin: 10px 0 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  box-sizing: border-box !important;
+}
+
+.assistantBubble .markdownContent pre code {
+  display: block !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  white-space: pre !important;
+  font-family: monospace !important;
+  font-size: 0.85rem !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.assistantBubble .markdownContent code:not(pre code) {
+  background-color: var(--sapContent_Background, #ffffff) !important;
+  border: 1px solid var(--sapContent_BorderColor, #d9d9d9) !important;
+  padding: 1px 5px !important;
+  border-radius: 4px !important;
+  font-family: monospace !important;
+  font-size: 0.88em !important;
+}
+
+/* --- CODE CONTAINER --- */
+
+.codeContainer {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  contain: inline-size !important;
+  border: 1px solid var(--sapCode_BorderColor, #d5dadd);
+  border-radius: 10px;
+  background-color: var(--sapCode_Background, #f7f8f9);
+  margin: 12px 0;
+  overflow: hidden;
+  box-sizing: border-box !important;
+}
+
+.codeContainerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  background-color: var(--sapList_HeaderBackground, #eef1f4);
+  border-bottom: 1px solid var(--sapCode_BorderColor, #d5dadd);
+  font-size: 0.75rem;
+  box-sizing: border-box !important;
+}
+
+.codeLangLabel {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--sapContent_LabelColor, #556b82);
+}
+
+.codeCopyBtn {
+  border: 1px solid var(--sapButton_BorderColor, #b8c4cf);
+  background-color: var(--sapButton_Background, #ffffff);
+  color: var(--sapButton_TextColor, #0064d9);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.codeCopyBtn:hover {
+  background-color: var(--sapButton_Hover_Background, #ebf3fe);
+}
+
+.codeContainer pre {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 12px 14px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  overflow-x: auto !important;
+  box-sizing: border-box !important;
+}
+
+.codeContainer pre code {
+  display: block !important;
+  min-width: 0 !important;
+  white-space: pre !important;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace !important;
+  font-size: 0.84rem !important;
+  line-height: 1.5 !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+/* --- PDF ATTACHMENT CARD --- */
+
+.pdfPreviewCard.pdfAttachmentCard {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  contain: inline-size !important;
+  margin: 10px 0;
+  border: 1px solid var(--sapCode_BorderColor, #d5dadd);
+  border-radius: 10px;
+  background-color: var(--sapContent_Background, #ffffff);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  box-sizing: border-box !important;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.pdfPreviewCard.pdfAttachmentCard:hover {
+  border-color: var(--sapBrandColor, #0070f2);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.pdfAttachmentBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background-color: var(--sapList_HeaderBackground, #eef1f4);
+  border-radius: 10px;
+  box-sizing: border-box !important;
+}
+
+.pdfAttachmentMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+  cursor: pointer;
+}
+
+.pdfAttachmentIcon {
+  flex-shrink: 0;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.pdfPreviewTitle {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sapTextColor, #32363a);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.pdfAttachmentPages {
+  flex-shrink: 0;
+  font-size: 0.74rem;
+  color: var(--sapContent_LabelColor, #556b82);
+}
+
+.pdfPreviewActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.pdfDownloadBtn,
+.pdfOpenTabBtn {
+  border: 1px solid var(--sapButton_BorderColor, #b8c4cf);
+  background-color: var(--sapButton_Background, #ffffff);
+  color: var(--sapButton_TextColor, #0064d9);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pdfDownloadBtn:hover,
+.pdfOpenTabBtn:hover {
+  background-color: var(--sapButton_Hover_Background, #ebf3fe);
+}
+
+/* Vertical column inside chat bubble holding message + timestamp */
+.chatBubbleContentCol {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.assistantBubble .chatBubbleContentCol {
+  flex: 1 1 0% !important;
+  width: 0 !important;
+  contain: inline-size !important;
+}
+
+/* Small timestamp inside chat bubbles */
+.chatMessageTime {
+  font-size: 0.7rem !important;
+  line-height: 1.2 !important;
+  margin-top: 6px !important;
+  opacity: 0.78 !important;
+  white-space: nowrap !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.chatMessageTimeUser {
+  align-self: flex-end !important;
+  text-align: right !important;
+  margin-right: 8px !important;
+  color: var(--sapContent_ContrastTextColor, #ffffff) !important;
+}
+
+.chatMessageTimeUser.sapMText,
+.chatMessageTimeUser .sapMText {
+  text-align: right !important;
+}
+
+.chatMessageTimeAssistant {
+  align-self: flex-start !important;
+  text-align: left !important;
+  color: var(--sapContent_LabelColor, #556b82) !important;
+}
+
+.chatMessageTimeAssistant.sapMText,
+.chatMessageTimeAssistant .sapMText {
+  text-align: left !important;
+}
+
+/* --- Bottom Action Card --- */
+
+.sidebarBottomActionWrap {
+  flex-shrink: 0 !important;
+  border-top: 1px solid var(--sapList_BorderColor, #e2e6ec) !important;
+  background-color: var(--sapPageFooter_Background, transparent) !important;
+  padding: 4px 0 6px 0 !important;
+}
+
+.sidebarActionCard {
+  min-height: 40px !important;
+  padding: 6px 10px 6px 0 !important;
+}
+
+.sidebarActionContent {
+  gap: 8px !important;
+  align-items: center !important;
+}
+
+.sidebarActionIcon.sapUiIcon {
+  font-size: 0.9rem !important;
+  color: var(--sapBrandColor, #0070f2) !important;
+  flex-shrink: 0 !important;
+}
+
+.sidebarActionChevron.sapUiIcon {
+  font-size: 0.78rem !important;
+  color: var(--sapContent_LabelColor, #6a6d70) !important;
+}

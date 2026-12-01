@@ -1,0 +1,275 @@
+_schema-version: 3.3.0
+ID: ai_pro
+version: 1.0.0
+description: "A simple CAP project."
+parameters:
+  enable-parallel-deployments: true
+  deploy_mode: html5-repo
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production
+modules:
+  - name: ai_pro-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      instances: 1
+      buildpack: nodejs_buildpack
+      memory: 1024M # Give the backend enough RAM
+      disk-quota: 2048M # Give the backend 2GB disk space for huggingface transformers & modules
+      routes:
+        - route: "${default-url}"
+        - route: "${default-host}.cert.${default-domain}"
+    build-parameters:
+      builder: npm-ci
+    provides:
+      - name: srv-api # required by consumers of CAP services (e.g. approuter)
+        properties:
+          srv-url: ${default-url}
+          srv-cert-url: "${protocol}://${default-host}.cert.${default-domain}"
+    requires:
+      - name: ai_pro-db
+      - name: ai_pro-destination
+      - name: ai_pro-connectivity
+      - name: ai_pro-ias
+        parameters:
+          config:
+            credential-type: X509_GENERATED
+            app-identifier: srv
+    deployed-after:
+      - ai_pro-ams-policies-deployer
+    properties:
+      AMS_DCL_ROOT: ams/dcl
+
+  - name: ai_pro-db-deployer
+    type: hdb
+    path: gen/db
+    parameters:
+      buildpack: nodejs_buildpack
+    requires:
+      - name: ai_pro-db
+
+  - name: ai_pro
+    type: approuter.nodejs
+    path: app/router
+    parameters:
+      keep-existing-routes: true
+      disk-quota: 256M
+      memory: 256M
+    requires:
+      - name: srv-api
+        group: destinations
+        properties:
+          url: ~{srv-cert-url}
+          forwardAuthToken: true
+          forwardAuthCertificates: true
+          strictSSL: true
+      - name: ai_pro-destination
+      - name: ai_pro-html5-runtime
+      - name: ai_pro-ias
+        parameters:
+          config:
+            credential-type: X509_GENERATED
+            app-identifier: approuter
+    provides:
+      - name: app-api
+        properties:
+          app-protocol: ${protocol}
+          app-uri: ${default-uri}
+
+  - name: ai_pro-app-deployer
+    type: com.sap.application.content
+    path: .
+    build-parameters:
+      build-result: resources/
+      requires:
+        - name: order-report
+          artifacts:
+            - order-report.zip # Name must be same like ui5.yaml
+          target-path: resources/
+        - name: chat-agent
+          artifacts:
+            - chat-agent.zip # Name must be same like ui5.yaml
+          target-path: resources/
+    requires:
+      - name: srv-api
+      - name: ai_pro-html5-repo-host
+        parameters:
+          content-target: true
+      - name: ai_pro-ias
+        parameters:
+          config:
+            credential-type: X509_GENERATED
+            app-identifier: app-deployer
+    parameters:
+      config:
+        destinations:
+          - Name: srv-api
+            URL: ~{srv-api/srv-url}
+            Authentication: NoAuthentication
+            Type: HTTP
+            ProxyType: Internet
+            ForwardAuthToken: true
+            DynamicDestination: true
+            IASDependencyName: ai_pro-ias-api
+
+  - name: order-report
+    type: html5
+    path: app/order-report
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm ci
+        - npm run build
+      supported-platforms: []
+
+  - name: chat-agent
+    type: html5
+    path: app/chat-agent
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm ci
+        - npm run build
+      supported-platforms: []
+
+  - name: ai_pro-destinations
+    type: com.sap.application.content
+    requires:
+      - name: ai_pro-html5-repo-host
+        parameters:
+          service-key:
+            name: ai_pro-html5-repo-host-key
+      - name: srv-api
+      - name: ai_pro-destination
+        parameters:
+          content-target: true
+    build-parameters:
+      no-source: true
+    parameters:
+      content:
+        instance:
+          existing_destinations_policy: update
+          destinations:
+            - Name: ai_pro-html5-repository
+              ServiceInstanceName: ai_pro-html5-repo-host
+              ServiceKeyName: ai_pro-html5-repo-host-key
+              sap.cloud.service: ai_pro.service
+
+  - name: ai_pro-ams-policies-deployer
+    type: javascript.nodejs
+    path: gen/policies
+    parameters:
+      buildpack: nodejs_buildpack
+      no-route: true
+      no-start: true
+      tasks:
+        - name: deploy-dcl
+          command: npm start
+          memory: 512M
+    requires:
+      - name: ai_pro-ias
+        parameters:
+          config:
+            credential-type: X509_GENERATED
+            app-identifier: ams-policy-deployer
+
+resources:
+  - name: ai_pro-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+
+  - name: ai_pro-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+      config:
+        HTML5Runtime_enabled: true
+        init_data:
+          instance:
+            existing_destinations_policy: update
+            destinations:
+              # FIXED: Moving the standalone target mapping here bypasses GACD validation blocks
+              - Name: srv-api
+                URL: ~{srv-api/srv-url}
+                Authentication: NoAuthentication
+                Type: HTTP
+                ProxyType: Internet
+                HTML5.DynamicDestination: true
+                HTML5.ForwardAuthToken: true
+                HTML5.IASDependencyName: ai_pro-ias
+                WebIDEEnabled: true
+                WebIDEUsage: odata_gen
+              - Authentication: NoAuthentication
+                Name: ui5
+                ProxyType: Internet
+                Type: HTTP
+                URL: https://ui5.sap.com
+    requires:
+      - name: srv-api
+        group: destinations
+        properties:
+          forwardAuthToken: true
+          name: srv-api
+          url: ~{srv-url}
+
+  - name: ai_pro-html5-repo-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
+
+  - name: ai_pro-html5-runtime
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-runtime
+
+  - name: ai_pro-connectivity
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: connectivity
+      service-plan: lite
+
+  - name: ai_pro-ias
+    type: org.cloudfoundry.managed-service
+    requires:
+      - name: app-api
+    parameters:
+      service: identity
+      service-name: ai_pro-ias
+      service-plan: application
+      config:
+        provided-apis:
+          - name: ai_pro-ias-api
+            description: API exposed by the application
+        display-name: ai_pro
+        oauth2-configuration:
+          token-policy:
+            access-token-format: "jwt"
+          redirect-uris:
+            # Hybrid ---
+            - http://localhost:5000/**
+            - http://localhost:5000/login/callback?authType=ias
+            # ----
+            - ~{app-api/app-protocol}://*.~{app-api/app-uri}/login/callback
+            - ~{app-api/app-protocol}://*~{app-api/app-uri}/login/callback
+          post-logout-redirect-uris:
+            # Hybrid ---
+            - http://localhost:5000
+            # ---
+            - ~{app-api/app-protocol}://*.~{app-api/app-uri}/*/logout.html
+            - ~{app-api/app-protocol}://*~{app-api/app-uri}/*/logout.html
+          grant-types:
+            - urn:ietf:params:oauth:grant-type:jwt-bearer
+        authorization:
+          enabled: true
+        xsuaa-cross-consumption: false

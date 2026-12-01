@@ -1,0 +1,59 @@
+{
+  "name": "ai_pro",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@cap-js/hana": "^3",
+    "@huggingface/inference": "^4.13.33",
+    "@huggingface/transformers": "^4.3.2",
+    "@langchain/community": "^1.1.29",
+    "@langchain/core": "^1.3.5",
+    "@langchain/ollama": "^1.3.0",
+    "@sap-cloud-sdk/http-client": "^4.10.0",
+    "@sap-cloud-sdk/resilience": "^4.10.0",
+    "@sap/ams": "^3",
+    "@sap/cds": "^10",
+    "@sap/hana-langchain": "^1.3.0",
+    "@sap/xssec": "^4",
+    "langchain": "^1.6.3",
+    "pdf-lib": "^1.17.1",
+    "pdf-parse": "^2.4.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^3",
+    "@eslint/js": "^10.0.1",
+    "@prettier/plugin-xml": "^3.4.2",
+    "@sap/ams-dev": "^3",
+    "@sap/cds-dk": "^10",
+    "cds-plugin-ui5": "^0.17.0",
+    "prettier": "3.9.10",
+    "typescript": "6.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "dev": "cds watch --profile development --open launchpad.html?sap-ui-xx-viewCache=false",
+    "hybrid": "cds watch --profile hybrid --open launchpad.html?sap-ui-xx-viewCache=false",
+    "build": "mbt build",
+    "format:eslint": "eslint . --max-warnings 0",
+    "format:prettier": "prettier --check \"**/*.{js,jsx,ts,tsx,json,jsonc,md,css,scss,less,html,xml,yaml,yml}\""
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/order-report"
+  ],
+  "cds": {
+    "requires": {
+      "destinations": true,
+      "html5-repo": true,
+      "workzone": true,
+      "connectivity": true
+    }
+  },
+  "engines": {
+    "node": "^24"
+  }
+}

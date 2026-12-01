@@ -1,0 +1,143 @@
+<core:FragmentDefinition
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:plugins="sap.m.plugins"
+  xmlns:upload="sap.m.upload"
+>
+  <Dialog
+    id="fileManagementFragment"
+    title="{i18n>title.ManageFiles}"
+    resizable="true"
+    draggable="true"
+    afterClose=".onDialogAfterClose"
+  >
+    <Table
+      id="fileManagementTable"
+      items="{path: 'files>/Files'}"
+      sticky="ColumnHeaders,HeaderToolbar"
+      width="auto"
+      mode="MultiSelect"
+      autoPopinMode="true"
+      selectionChange=".onSelectionChange"
+      updateFinished=".onUpdateFinished"
+    >
+      <headerToolbar>
+        <OverflowToolbar id="idOverflowToolbar">
+          <Title text="{viewModel>/totalFiles}" level="H2" />
+          <ToolbarSpacer id="idToolbarSpacer" />
+          <SearchField id="idSearchField" width="20%" liveChange=".onSearchFile">
+            <layoutData>
+              <OverflowToolbarLayoutData
+                id="idOverflowToolbarLayoutData"
+                priority="NeverOverflow"
+              />
+            </layoutData>
+          </SearchField>
+          <ToolbarSeparator />
+          <!-- Use the UploadButtonPlaceholder to add the UploadButton to the toolbar -->
+          <upload:ActionsPlaceholder id="idUploadButton" placeholderFor="UploadButtonPlaceholder" />
+          <Button id="removeDocumentButton" text="{i18n>label.Delete}" press=".onFileDelete" />
+        </OverflowToolbar>
+      </headerToolbar>
+      <dependents>
+        <plugins:UploadSetwithTable
+          fileTypes="pdf"
+          mediaTypes="application/pdf"
+          beforeUploadStarts=".onBeforeUploadStarts"
+          multiple="false"
+          actions="idUploadButton"
+        >
+          <!-- Row configuration mapping CAP model properties -->
+          <plugins:rowConfiguration>
+            <upload:UploadItemConfiguration
+              fileNamePath="fileName"
+              mediaTypePath="mediaType"
+              fileSizePath="size"
+            />
+          </plugins:rowConfiguration>
+        </plugins:UploadSetwithTable>
+      </dependents>
+
+      <columns>
+        <Column id="colsFileName" importance="High" hAlign="Left">
+          <Text id="txtFileName" text="{i18n>column.FileName}" />
+        </Column>
+        <Column id="colsSize" hAlign="Center">
+          <Text id="txtSize" text="{i18n>column.Size}" />
+        </Column>
+        <Column id="colsFileId" hAlign="Center">
+          <Text id="txtCreateDate" text="{i18n>column.CreationTime}" />
+        </Column>
+        <Column id="colsStatus" hAlign="Center">
+          <Text id="txtStatus" text="{i18n>column.DocStatus}" />
+        </Column>
+        <Column id="colsGenerateEmbeding" hAlign="Center">
+          <Text id="txtGenerateEmbedding" text="{i18n>column.GenerateEmbedding}" />
+        </Column>
+      </columns>
+
+      <items>
+        <ColumnListItem id="fileManagementColumnListItem">
+          <cells>
+            <HBox>
+              <core:Icon src="sap-icon://pdf-attachment" class="sapMUSTItemImage sapMUSTItemIcon" />
+              <VBox class="sapUiTinyMargin sapUiSmallMarginBegin">
+                <Link
+                  text="{ path:'files>fileName'}"
+                  press=".onItemFilePreview"
+                  class="sapUiTinyMarginBottom"
+                />
+                <Text text="Document" />
+              </VBox>
+            </HBox>
+            <Text text="{ path:'files>size', formatter:'.formatter.formattingFileSize'}" />
+            <Text
+              text="{ path:'files>createdAt', 
+                      formatter:'.formatter.formattingDate'
+                    }"
+            />
+            <VBox>
+              <ObjectStatus
+                text="{i18n>label.Active}"
+                state="Success"
+                inverted="true"
+                visible="{files>isEbeddingGenerated}"
+              />
+              <ObjectStatus
+                text="{i18n>label.Draft}"
+                state="None"
+                inverted="true"
+                visible="{= !${files>isEbeddingGenerated}}"
+              />
+            </VBox>
+            <VBox alignItems="Center">
+              <HBox justifyContent="Center">
+                <Button
+                  class="sapUiTinyMarginBegin"
+                  type="Transparent"
+                  icon="sap-icon://generate-shortcut"
+                  press=".onGenerateVectorBtnClick"
+                />
+                <Button
+                  class="sapUiTinyMarginBegin"
+                  type="Transparent"
+                  icon="sap-icon://eraser"
+                  press=".onDeleteVectorBtnClick"
+                />
+              </HBox>
+            </VBox>
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+
+    <beginButton>
+      <Button
+        id="closeFileManagementFragmentButton"
+        text="{i18n>label.Close}"
+        press=".onCloseFragment($event, 'FileManagement')"
+      />
+    </beginButton>
+  </Dialog>
+</core:FragmentDefinition>

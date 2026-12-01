@@ -1,0 +1,134 @@
+<mvc:View
+  controllerName="com.project.chatagent.controller.LeftScreen"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  height="100%"
+  displayBlock="true"
+>
+  <Page id="leftScreenPage" showHeader="false" showFooter="false">
+    <content>
+      <VBox width="100%" height="100%" class="leftScreenContainer">
+        <OverflowToolbar id="leftScreenOverflowToolBar" height="3rem">
+          <Button
+            id="leftScreenToolBarButton"
+            text="{i18n>label.NewChat}"
+            press=".onCreateNewChat"
+          />
+          <ToolbarSpacer id="leftScreenToolBarSpacer" />
+          <Button
+            id="idLeftScreenMenu"
+            icon="sap-icon://close-command-field"
+            press=".onLeftScreenMenuClose"
+          />
+        </OverflowToolbar>
+
+        <ScrollContainer
+          id="leftScreenScrollContainer"
+          vertical="true"
+          width="100%"
+          focusable="true"
+        >
+          <layoutData>
+            <FlexItemData growFactor="1" baseSize="0%" />
+          </layoutData>
+
+          <List
+            id="leftScreenChatList"
+            growing="true"
+            growingThreshold="15"
+            growingScrollToLoad="true"
+            noDataText="{i18n>message.EmptyChat}"
+            enableBusyIndicator="true"
+            showSeparators="None"
+            mode="None"
+            items="{
+              path:'/Conversation',
+              sorter:{
+                path:'lastUpdateTime',
+                descending: true
+              }
+            }"
+            itemPress=".onConversationPress"
+            class="modernChatList"
+          >
+            <CustomListItem id="_IDGenCustomListItem1" type="Active">
+              <HBox
+                class="modernChatCard"
+                alignItems="Center"
+                justifyContent="SpaceBetween"
+                width="100%"
+              >
+                <!-- Slim Left Indicator -->
+                <HBox class="chatCardIndicator" />
+
+                <!-- LEFT: Conversation Title & Details -->
+                <VBox class="chatCardInfoArea">
+                  <Title
+                    text="{= ${title}.length > 0 ? ${title} : 'Local Testing'}"
+                    level="H6"
+                    class="chatCardTitle"
+                  />
+                  <Text text="{creationTime}" class="sapMTextSubdued chatCardSubtitle" />
+                </VBox>
+
+                <!-- RIGHT: Delete Button -->
+                <HBox alignItems="Center" class="chatCardActions">
+                  <Button
+                    icon="sap-icon://delete"
+                    type="Transparent"
+                    press=".onConversationDelete"
+                  />
+                </HBox>
+              </HBox>
+            </CustomListItem>
+          </List>
+        </ScrollContainer>
+
+        <!-- Bottom Action Card Matching Sidebar Card UI -->
+        <VBox
+          width="100%"
+          class="sidebarBottomActionWrap"
+          visible="{= ${userAuth>/isAdmin} || ${userAuth>/isFileAdmin}}"
+        >
+          <List
+            id="leftScreenNavigationList"
+            showSeparators="None"
+            mode="None"
+            class="modernChatList sidebarActionList"
+          >
+            <CustomListItem
+              id="leftScreenManageFilesBtn"
+              type="Active"
+              press=".onManageFileBtnSelect"
+            >
+              <HBox
+                class="modernChatCard sidebarActionCard"
+                alignItems="Center"
+                justifyContent="SpaceBetween"
+                width="100%"
+              >
+                <HBox class="chatCardIndicator" />
+                <HBox alignItems="Center" class="chatCardInfoArea sidebarActionContent">
+                  <core:Icon
+                    src="sap-icon://documents"
+                    decorative="true"
+                    class="sidebarActionIcon"
+                  />
+                  <Title text="{i18n>label.ManageFiles}" level="H6" class="chatCardTitle" />
+                </HBox>
+                <HBox alignItems="Center" class="chatCardActions">
+                  <core:Icon
+                    src="sap-icon://slim-arrow-right"
+                    decorative="true"
+                    class="sidebarActionChevron"
+                  />
+                </HBox>
+              </HBox>
+            </CustomListItem>
+          </List>
+        </VBox>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

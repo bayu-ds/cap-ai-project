@@ -1,0 +1,14 @@
+[
+  {
+    "key": "llama3.1:8b",
+    "label": "llama3.1:8b (Fast Analysis)"
+  },
+  {
+    "key": "gpt-4o",
+    "label": "GPT-4o (Balanced)"
+  },
+  {
+    "key": "gpt-4.1",
+    "label": "GPT-4.1 (Coding & Reasoning)"
+  }
+]

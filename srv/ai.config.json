@@ -1,0 +1,11 @@
+{
+  "ollama": {
+    "baseUrl": "http://localhost:11434",
+    "chatModel": "llama3.1:8b",
+    "apiKey": "your_api_key_here"
+  },
+  "chunking": {
+    "chunkSize": 800,
+    "chunkOverlap": 80
+  }
+}

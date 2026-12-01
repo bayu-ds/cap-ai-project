@@ -1,0 +1,25 @@
+{
+  "singleQuote": false,
+  "printWidth": 100,
+  "tabWidth": 2,
+  "semi": true,
+  "trailingComma": "none",
+  "plugins": ["@prettier/plugin-xml"],
+  "overrides": [
+    {
+      "files": ["*.json", "*.jsonc"],
+      "options": {
+        "trailingComma": "none"
+      }
+    },
+    {
+      "files": ["*.xml"],
+      "options": {
+        "xmlWhitespaceSensitivity": "ignore",
+        "xmlSelfClosingSpace": true
+      }
+    }
+  ],
+  "xmlWhitespaceSensitivity": "ignore",
+  "xmlSelfClosingSpace": true
+}

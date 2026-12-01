@@ -1,0 +1,65 @@
+{
+  "[development]": {
+    "requires": {
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "*": false,
+          "bayu": {
+            "roles": ["Admin"]
+          },
+          "ikri.yu": {
+            "roles": ["FileAdmin"]
+          },
+          "toni.zo": {
+            "roles": []
+          }
+        }
+      },
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": "db/db.sqlite"
+        }
+      },
+      "Northwind": {
+        "kind": "odata-v4",
+        "credentials": {
+          "url": "http://services.odata.org/V4/Northwind/Northwind.svc"
+        }
+      }
+    }
+  },
+  "[hybrid]": {
+    "requires": {
+      "auth": {
+        "kind": "ias"
+      },
+      "db": {
+        "kind": "hana-cloud"
+      },
+      "Northwind": {
+        "kind": "odata-v4",
+        "credentials": {
+          "destination": "Northwind"
+        }
+      }
+    }
+  },
+  "[production]": {
+    "requires": {
+      "auth": {
+        "kind": "ias"
+      },
+      "db": {
+        "kind": "hana-cloud"
+      },
+      "Northwind": {
+        "kind": "odata-v4",
+        "credentials": {
+          "destination": "Northwind"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local Launchpad</title>
+    <style>
+      html,
+      body,
+      #content {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+    </style>
+
+    <script>
+      const launchpadI18n = {
+        en: {
+          orderreport: "Order Report",
+          chatagent: "Chat Agent (LLM)"
+          // apps: "Apps"
+        }
+        // de: {
+        //   ordersreport: "Auftragsbericht",
+        //   incidentManagement: "Vorfallmanagement",
+        //   apps: "Apps",
+        // },
+      };
+      const requestedLanguage =
+        new URLSearchParams(window.location.search).get("sap-language") ||
+        navigator.language ||
+        "en";
+      const launchpadLanguage = requestedLanguage.toLowerCase().startsWith("de") ? "de" : "en";
+      const t = (key) => launchpadI18n[launchpadLanguage][key] ?? launchpadI18n.en[key] ?? key;
+
+      window["sap-ushell-config"] = {
+        defaultRenderer: "fiori2",
+        applications: {
+          // sample without namespace
+          // "incidentmanagement-display": {
+          //   title: t("incidentManagement"),
+          //   description: t("incidentManagement"),
+          //   additionalInformation: "SAPUI5.Component=incidentmanagement",
+          //   applicationType: "URL",
+          //   url: "/incidentmanagement/",
+          //   navigationMode: "embedded",
+          // },
+          "orderreport-display": {
+            title: t("orderreport"),
+            description: t("orderreport"),
+            additionalInformation: "SAPUI5.Component=com.project.orderreport",
+            applicationType: "URL",
+            url: "/com.project.orderreport/",
+            navigationMode: "embedded"
+          },
+          "chatagent-display": {
+            title: t("chatagent"),
+            description: t("chatagent"),
+            additionalInformation: "SAPUI5.Component=com.project.chatagent",
+            applicationType: "URL",
+            url: "/com.project.chatagent/",
+            navigationMode: "embedded"
+          }
+        },
+        services: {
+          LaunchPage: {
+            adapter: {
+              config: {
+                groups: [
+                  {
+                    id: "group_local",
+                    title: t("apps"),
+                    tiles: [
+                      {
+                        id: "tile_orderreport",
+                        title: t("orderreport"),
+                        icon: "sap-icon://expense-report",
+                        targetURL: "#orderreport-display"
+                      },
+                      {
+                        id: "tile_chatagent",
+                        title: t("chatagent"),
+                        icon: "sap-icon://paper-plane",
+                        targetURL: "#chatagent-display"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          ClientSideTargetResolution: {
+            adapter: {
+              config: {
+                inbounds: {
+                  "orderreport-display": {
+                    semanticObject: "orderreport",
+                    action: "display",
+                    title: t("orderreport"),
+                    signature: {
+                      parameters: {},
+                      additionalParameters: "allowed"
+                    },
+                    resolutionResult: {
+                      applicationType: "SAPUI5",
+                      additionalInformation: "SAPUI5.Component=com.project.orderreport",
+                      url: "/com.project.orderreport/"
+                    }
+                  },
+                  "chatagent-display": {
+                    semanticObject: "chatagent",
+                    action: "display",
+                    title: t("chatagent"),
+                    signature: {
+                      parameters: {},
+                      additionalParameters: "allowed"
+                    },
+                    resolutionResult: {
+                      applicationType: "SAPUI5",
+                      additionalInformation: "SAPUI5.Component=com.project.chatagent",
+                      url: "/com.project.chatagent/"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          NavTargetResolution: {
+            config: {
+              enableClientSideTargetResolution: true
+            }
+          }
+        }
+      };
+    </script>
+
+    <script
+      id="sap-ushell-bootstrap"
+      src="https://ui5.sap.com/1.154.0/test-resources/sap/ushell/bootstrap/sandbox.js"
+      data-sap-ui-xx-waitForTheme="init"
+    ></script>
+    <script
+      id="sap-ui-bootstrap"
+      src="https://ui5.sap.com/1.154.0/resources/sap-ui-core.js"
+      data-sap-ui-libs="sap.m,sap.ushell,sap.ui.core,sap.ui.unified"
+      data-sap-ui-theme="sap_horizon"
+      data-sap-ui-async="true"
+      data-sap-ui-compatVersion="edge"
+      data-sap-ui-preload="async"
+      data-sap-ui-xx-waitForTheme="init"
+      data-sap-ui-bindingSyntax="complex"
+      data-sap-ui-resourceroots='{ "com.project.orderreport": "/com.project.orderreport",  "com.project.chatagent": "/com.project.chatagent"}'
+    ></script>
+    <script>
+      sap.ui.getCore().attachInit(function () {
+        sap.ui.loader.config({
+          paths: {
+            // incidentmanagement: "/incidentmanagement",
+            "com/project/orderreport": "/com.project.orderreport",
+            "com/project/chatagent": "/com.project.chatagent"
+          }
+        });
+        sap.ushell.Container.createRenderer().placeAt("content");
+      });
+    </script>
+  </head>
+
+  <body class="sapUiBody" id="content"></body>
+</html>
