@@ -20,3 +20,6 @@ File or Folder | Purpose
 ## Learn More
 
 Learn more at <https://cap.cloud.sap>.
+
+sample BDS Corps Company Profile
+[BDS Corp Company Profile.pdf](https://github.com/user-attachments/files/36081002/BDS.Corp.Company.Profile.pdf)
