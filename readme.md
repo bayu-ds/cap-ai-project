@@ -1,6 +1,6 @@
 Welcome to CAP RAG Agent Project.
 
-# Getting Started
+## Getting Started
 
 1. Clone this repo.
 2. Open terminal in root of this repo.
@@ -11,12 +11,12 @@ Welcome to CAP RAG Agent Project.
 ## Hybrid testing
 
 1. Connect to subaccount:
-   `cf api <subaccount-endpoint>` (if you have multiple organization)
-   `cf login --sso`
+   - `cf api <subaccount-endpoint>` (if you have multiple organization)
+   - `cf login --sso`
 2. Create service binding for hybrid testing
-   `cds bind -2 ai_pro-db:hybrid-test`
-   `cds bind -2 ai_pro-destination:hybrid-test`
-   `cds bind -2 ai_pro-ias:hybrid-test`
+   - `cds bind -2 ai_pro-db:hybrid-test`
+   - `cds bind -2 ai_pro-destination:hybrid-test`
+   - `cds bind -2 ai_pro-ias:hybrid-test`
 3. Start your HANA DB instance only it stopped.
 
 
@@ -30,7 +30,7 @@ Welcome to CAP RAG Agent Project.
 ## Demo
 
 
-## Learn More
+## Attachment
 
 sample BDS Corps Company Profile
 [BDS Corp Company Profile.pdf](https://github.com/user-attachments/files/36081002/BDS.Corp.Company.Profile.pdf)
